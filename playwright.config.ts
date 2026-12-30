@@ -14,7 +14,9 @@ export default defineConfig({
   ],
   // Tests the built site in dist/, so run it through `npm run test:browser`.
   webServer: {
-    command: 'npm run preview -- --port 4173 --strictPort',
+    // Without --bypass-lock, any other running preview of this project, even a
+    // forgotten one on another port, stops the tests from starting.
+    command: 'npm run preview -- --port 4173 --strictPort --bypass-lock',
     url,
     reuseExistingServer: false,
   },
